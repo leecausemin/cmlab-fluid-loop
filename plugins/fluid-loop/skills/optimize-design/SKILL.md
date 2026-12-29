@@ -51,6 +51,18 @@ If `recommend_designs` fails or is unavailable, tell the user and show your reas
 3. Check the outcome yourself with `get_result` and `reports/<design_id>.md`. If a run failed, diverged or did not converge, use the diagnose-cfd skill; Agent 2 makes any correction, not Agent 3.
 4. Update `study.json` and `PROGRESS.md`, then propose the next step: another recommendation, a different shape (project skill), a different CFD setup (prepare-cfd skill), or stop. Also stop when two runs in a row fail for the same reason. If the goal stops improving, you decide what to change and propose it to the user; the idea agent is only for the start of a project.
 
+**From test results only** (`solver: none`, or no converged CFD results yet)
+
+Follow "Choosing the next design" with these differences. Skip the steps about CFD setup, budget and `submit_design`; nothing is simulated.
+
+1. Check that the user has confirmed the numbers in `experiments/tests.csv`.
+2. Write the AI reasoning first, as above. Then call `recommend_from_tests` instead of `recommend_designs`. The tool calculates the means and the measurement error from the repeats; do not calculate or change them yourself.
+3. Tell the user which tests were used, any limit that could not be checked for lack of data (`limits_without_enough_data`), and that the recommendation holds only for the conditions tested.
+4. After the user chooses, write `experiments/test-request.md`: the shapes to make with their dimensions, the best tested shape to repeat beside them as a reference, the same test conditions, the quantities to measure, and at least three repeats each. Offer the project skill to build the CAD shape, and wait for a yes.
+5. New results come back through the add-experiment skill, which adds rows to `tests.csv`. Then recommend again.
+
+When real CFD is ready, change `solver`, run the tested shapes in CFD first, and go on with `recommend_designs` and `measured`.
+
 **Finish** with the best design that meets the requirements, how it compares with the reference, failed runs and main uncertainties. Call it the best found within this budget, not optimal. If the results are not synthetic, propose the experiment as the next step and, after a yes, write `experiments/test-request.md`: the best design and the reference to make, their design IDs and STEP files, the dimensions to check on the finished part, the conditions CFD used, and the quantities to measure with units and repeats, taken from `criteria.md`. The result returns through the add-experiment skill and starts the next round. Add lessons to `KNOWHOW.md` as `[Hypothesis]` with design IDs.
 
 Other guides: [cad.md](../project/references/cad.md), [fluent-setup.md](../prepare-cfd/references/fluent-setup.md), [mechanical.md](references/mechanical.md).

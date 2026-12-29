@@ -74,6 +74,15 @@ are not changed.
 $fluid-loop:add-experiment my-glider C:\data\glider-test
 ```
 
+**Already have test results?** You can start from them without a project or CFD:
+
+```text
+$fluid-loop:add-experiment I have test results in C:\data\old-tests. Start a new project from them.
+```
+
+It asks for the name, goal and ranges, then recommends the next shape to make.
+It needs at least five different shapes with their dimensions.
+
 | Other tasks | Command |
 |---|---|
 | Suggest several shapes | `$fluid-loop:propose-candidates <name>` |

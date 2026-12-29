@@ -11,7 +11,7 @@ The files are the memory. Do not rely on what you remember, and do not ask the u
 
 1. **Find the project.** Use the name the user gave. Otherwise choose the folder in `projects/` with the most recently changed `PROGRESS.md`, and say which one you chose. If there is no saved progress, say so and use the project skill.
 2. **Read** `PROGRESS.md`, then the `checkpoint` and `budget` in `study.json`. Open `PLAN.md` and other files only when the next step needs them.
-3. **Compare with what really happened.** Call `list_designs` if the project has a `runs/` folder, and look for new files in `experiments/inbox/`. If `CFD_GUIDE.md` is newer than `PROGRESS.md` or not mentioned in it, read it, check the saved proposal or plan against it, and tell the user what it changes. The files in `runs/` win over the notes. Follow a run that is still active. Never submit a design again only because the session ended.
+3. **Compare with what really happened.** Call `list_designs` if the project has a `runs/` folder, read `experiments/tests.csv` if it exists, and look for new files in `experiments/inbox/`. If `CFD_GUIDE.md` is newer than `PROGRESS.md` or not mentioned in it, read it, check the saved proposal or plan against it, and tell the user what it changes. The files in `runs/` win over the notes. Follow a run that is still active. Never submit a design again only because the session ended.
 4. **Tell the user in a few plain sentences** what is finished, what stopped halfway, and what comes next.
 5. **Continue with the skill named in the next step.**
    - If the notes hold a question the user has not answered, ask it again and wait. For a size, goal, variable or range, ask it in the same `ask_user` window as every other one that is still open or was left undecided.

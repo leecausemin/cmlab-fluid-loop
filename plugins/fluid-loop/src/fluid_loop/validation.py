@@ -9,7 +9,7 @@ import yaml
 
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schemas"
 DEVICES = ("placeholder", "custom")
-SOLVERS = ("mock", "fluent")
+SOLVERS = ("mock", "fluent", "none")  # none: test results only, no CFD
 
 
 ASSUMED_MARK = "ASSUMED"
@@ -65,6 +65,7 @@ def load_config(project_dir):
     if problems:
         raise ValueError("Invalid config.yaml: " + " ".join(problems))
     config.setdefault("constraints", [])
+    config.setdefault("max_designs", 1)
     config.setdefault("max_parallel", 1)
     config.setdefault("solver_options", {})
     return config
@@ -76,7 +77,7 @@ def _config_problems(config):
         problems.append(f"device must be one of {DEVICES}.")
     if config.get("solver") not in SOLVERS:
         problems.append(f"solver must be one of {SOLVERS}.")
-    if config.get("device") == "placeholder" and config.get("solver") == "fluent":
+    if config.get("device") == "placeholder" and config.get("solver") in ("fluent", "none"):
         problems.append("The placeholder device works only with the mock solver.")
 
     variables = config.get("variables")
@@ -113,7 +114,8 @@ def _config_problems(config):
             if not limits or not item.get("metric") or not all(map(is_number, limits)):
                 problems.append("Each constraint needs a metric and a numeric min or max.")
 
-    for key, default in (("max_designs", None), ("max_parallel", 1)):
+    budget = 1 if config.get("solver") == "none" else None  # Not used without CFD.
+    for key, default in (("max_designs", budget), ("max_parallel", 1)):
         value = config.get(key, default)
         if not isinstance(value, int) or isinstance(value, bool) or value < 1:
             problems.append(f"{key} must be a positive whole number.")

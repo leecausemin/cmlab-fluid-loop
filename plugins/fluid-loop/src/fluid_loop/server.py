@@ -19,6 +19,7 @@ from . import (
     geometry,
     jobs,
     recommend,
+    recommend_tests,
     records,
     solvers,
     validation,
@@ -39,7 +40,9 @@ def _missing(config, project_dir):
     missing = []
     if not geometry.is_ready(config["device"], project_dir):
         missing.append("The project has no geometry.py yet.")
-    if not solvers.is_ready(config["solver"]):
+    if config["solver"] == "none":
+        missing.append("This project has no CFD (solver: none). It uses test results only.")
+    elif not solvers.is_ready(config["solver"]):
         missing.append(f"solvers/{config['solver']}.py is not implemented yet.")
     return missing
 
@@ -164,6 +167,19 @@ def recommend_designs(
     config = validation.load_config(project_dir)
     runs = _used(records.list_runs(project_dir), config)
     return recommend.recommend(config, runs, measured, count)
+
+
+@mcp.tool()
+def recommend_from_tests(project_dir: str, count: int = 1) -> dict:
+    """Calculate which shapes to make and test next, from test results without CFD.
+
+    Reads experiments/tests.csv, one row per repeat, with the columns: test, each
+    variable, the objective, and any limits. count: 1 to 5. The user must approve.
+    """
+    config = validation.load_config(project_dir)
+    return recommend_tests.recommend(
+        config, recommend_tests.load(project_dir, config), count
+    )
 
 
 @mcp.tool(annotations=types.ToolAnnotations(readOnlyHint=True, openWorldHint=False))

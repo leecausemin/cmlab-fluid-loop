@@ -3,7 +3,7 @@
 
 project: example
 device: placeholder        # placeholder | custom (uses geometry.py in this folder)
-solver: mock               # mock | fluent
+solver: mock               # mock | fluent | none (test results only)
 
 variables:                 # Every design must stay inside these bounds.
   angle: {min: 0, max: 30, unit: deg}

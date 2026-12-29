@@ -46,6 +46,8 @@ Do not fill in, recommend or assume a value for them, not even marked `# ASSUMED
 
 The examples are in this plugin, two folders above this skill's folder.
 
+If the user already has test results and wants to start from them, use "Starting from test results" in the [add-experiment skill](../add-experiment/SKILL.md) instead of the steps below.
+
 1. **Ask for the project name, the goal and the size** if the user or a project file has not given them, in one `ask_user` window. Take them word for word where possible and record who gave them. Offer reference values as described above. For other numbers, such as air properties, use project material first, then published sources with a citation.
    - Then check with a short calculation that speed, size, mass and goal are physically possible together, for example that the wing can carry the weight at that speed. If they are not, show the calculation and ask the person to change a value; do not change it yourself.
    - The name becomes the folder `projects/<name>/`. Make it the first question and offer two or three short candidates from the user's request, in lowercase English letters, numbers and `-`, such as `lif-glider`. They need no source. Create nothing in `projects/` before the answer. If the user typed a name in another form, change it to this form and say so. If that folder already exists, ask whether to continue that project or use another name. If the name was left empty, use the first candidate and say that it can still be changed.

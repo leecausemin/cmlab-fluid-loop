@@ -1,6 +1,6 @@
 ---
 name: add-experiment
-description: Turn experimental results into feedback for the next design. Use when the user reports measurements, puts test files in experiments/inbox, or has notes, photos or videos of a fabricated design, and wants them organized, interpreted or used to improve the design.
+description: Turn experimental results into feedback for the next design. Use when the user reports measurements, puts test files in experiments/inbox, or has notes, photos or videos of a fabricated design, and wants them organized, interpreted or used to improve the design. Also use to start a new project from test results that already exist, without CFD.
 ---
 
 # Learn from an experiment
@@ -21,6 +21,8 @@ Section 2 of the guide is split over the project, propose-candidates and optimiz
 
 The user tests a fabricated design, then gives the path of a folder or file with the results, tells you the result in words, or puts files in `projects/<name>/experiments/inbox/`. The `experiment_analyst` agent (Agent 4) organizes and interprets it. You check the analysis with the user and turn it into the next design.
 
+**If there is no project yet, or it has no CFD results,** follow "Starting from test results" below for what differs.
+
 1. **Collect.** Read the project's files and `criteria.md`. If `criteria.md` is missing, copy `examples/criteria.example.md` from this plugin. Look in `experiments/inbox/`, and create it if it is missing. If the user gave a path outside the project, list what is there first, then copy the result files into the inbox and work on the copies. Never move, rename, edit or delete anything at the user's path. Skip files that are clearly not results and name them; ask before copying if the folder is very large or mixes several studies. If the same files were already filed under an earlier experiment, say so and do not record them twice. If nothing was reported and the inbox is empty, ask for the folder path and stop.
 2. **Group** the files and the user's words into tests: one design under one set of conditions. If the grouping is unclear, ask. If the allowed difference between CFD and experiment is `TBD`, propose one with its reason and ask before anyone compares the values, so that the result cannot influence the limit. If the user cannot decide yet, continue with `TBD`.
 3. **Delegate.** For each test, create `experiments/<number>/`, starting at `001`. Fill in every field of [analyst-prompt.md](analyst-prompt.md) and give it to an `experiment_analyst` agent, started without the conversation history. Do not do its work yourself unless the user agrees.
@@ -32,6 +34,7 @@ The user tests a fabricated design, then gives the path of a folder or file with
 
 | Result | Next step |
 |---|---|
+| No CFD results to compare with | Continue with "Starting from test results" below |
 | Small difference, target met in the test | Stop, if the stopping criterion in `criteria.md` is met |
 | Small difference, target not met | Continue with the optimize-design skill from the tested design, using the values that `recommend_designs` calculates from CFD and the confirmed test |
 | Large, probably measurement | Repeat the test |
@@ -47,3 +50,20 @@ For a large difference, do the smallest check first; do not search for new desig
 - If the tests rank the designs differently from CFD, say that CFD may not be a reliable guide yet, and recommend checking it before more optimization.
 - Do not use unconfirmed numbers to choose a design.
 - Add lessons to `KNOWHOW.md` as `[Hypothesis]`, citing the experiment and design ID.
+
+### Starting from test results
+
+Use this when the user has test results but no CFD, even right after setup. CFD can be added later. The people still decide the name, goal, variables and ranges.
+
+1. **Look first.** List the files at the user's path and read them without changing or copying anything. Find the shapes tested, the dimensions that differ between them, the measured quantities with units, the repeats and the test conditions. Do not guess a missing dimension from a photo or a file name.
+2. **Ask in one `ask_user` window,** if there is no project yet: the project name (as the project skill describes), the goal, any limit, and one question for each dimension that differs between the tested shapes: keep it as a variable, and its range. Offer the measured quantities as goals. For a range, offer the tested smallest and largest value, with "tested range" as the source, and "do not vary" as another option. A third call may settle what the files leave unclear, such as a missing unit.
+3. **Show one table** with the name, goal, limits, variables, ranges and the test conditions, and wait for a yes. Then create the project: `PLAN.md`, `criteria.md`, `PROGRESS.md` and `config.yaml` with `device: custom` and `solver: none`. Leave `max_designs` out. No `geometry.py` or CFD setup is needed yet.
+4. **File the tests** with steps 1 to 7 above. Skip the allowed difference and the comparison with CFD, and use the test names in place of design IDs. Give all the old tests to one `experiment_analyst` agent as one experiment, `experiments/001/`, with a single `record.md` and `analysis.md` that list every test. Do not start an agent for each test: it costs far more and adds nothing.
+5. **Write `experiments/tests.csv`** from the records, with one row per repeat, not averages: the columns `test`, each variable, the objective and any limits, named as in `config.yaml` and in its units.
+   - Use the dimensions as built where they were measured.
+   - Include only tests made under the same conditions. List the others in `PROGRESS.md` with the reason. If two groups of conditions are both large, ask which one the study is about.
+   - If only averages exist, write one row per test and say that the measurement error is then unknown.
+   - Show the user the table and ask them to confirm the numbers before anything is calculated from them.
+6. **Recommend the next shape** with "From test results only" in the optimize-design skill. It needs at least five different shapes, or two for each variable if that is more. With fewer, it suggests shapes that fill the gaps.
+
+Say plainly what this can and cannot show: it finds better shapes within the tested conditions, but does not explain the flow. Never call these results CFD.
