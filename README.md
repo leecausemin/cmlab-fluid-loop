@@ -16,25 +16,65 @@ optimization recommends the next one, and test results feed back into it.
 
 ## Install
 
-Requires [Codex](https://developers.openai.com/codex), Git and
-[uv](https://docs.astral.sh/uv/).
+**1. Install the required programs** (skip any you already have).
+You also need [Codex](https://developers.openai.com/codex).
+
+```powershell
+winget install --id Git.Git -e
+winget install --id astral-sh.uv -e
+```
+
+**2. Add the plugin.** Open a new PowerShell window and run:
 
 ```powershell
 codex.cmd plugin marketplace add leecausemin/cmlab-fluid-loop
 codex.cmd plugin add fluid-loop@cm-lab
 ```
 
-Restart Codex, open your work folder and run `$fluid-loop:setup` once.
+On macOS or Linux, type `codex` instead of `codex.cmd`.
+
+**3. Set it up once.** Restart Codex, open the folder you want to work in, trust
+it when asked, and type:
+
+```text
+$fluid-loop:setup
+```
+
+The first start downloads Python packages and can take a few minutes. Ansys,
+Inventor and AutoCAD need their own installation and license.
 
 ## Use
 
-| Task | Command |
+**1. Say what you want to design.** Plain language is enough, in any language.
+
+```text
+$fluid-loop:project I want to design a small glider that flies as far as possible.
+```
+
+**2. Answer the questions.** Pick an option or type your own value. Leave a
+question empty if you have not decided yet.
+
+**3. Keep talking normally**, for example "looks good" or "make the wing wider".
+You do not need to edit any files.
+
+**4. Come back later** with the name of your study:
+
+```text
+$fluid-loop:continue-project my-glider
+```
+
+**5. Add test results** by giving the folder that holds them. The original files
+are not changed.
+
+```text
+$fluid-loop:add-experiment my-glider C:\data\glider-test
+```
+
+| Other tasks | Command |
 |---|---|
-| Start a study | `$fluid-loop:project` |
-| Continue a study | `$fluid-loop:continue-project <name>` |
+| Suggest several shapes | `$fluid-loop:propose-candidates <name>` |
 | Prepare the CFD | `$fluid-loop:prepare-cfd <name>` |
 | Choose the next design | `$fluid-loop:optimize-design <name>` |
-| Add test results | `$fluid-loop:add-experiment <name>` |
+| Summarize the results | `$fluid-loop:report-results <name>` |
 
-Studies are saved in `projects/<name>/` inside your work folder.
-Ansys, Inventor and AutoCAD need their own installation and license.
+Everything is saved in `projects/<name>/` inside your work folder.
