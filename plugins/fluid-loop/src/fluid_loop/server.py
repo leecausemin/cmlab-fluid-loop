@@ -4,13 +4,25 @@ Tools return quickly. A simulation runs in the background, and the agent checks
 on it with get_status.
 """
 
+import asyncio
+import subprocess
 import time
 
 from mcp import types
 from mcp.server.fastmcp import Context, FastMCP
 from mcp.shared.message import ServerMessageMetadata
 
-from . import agents, ask, geometry, jobs, recommend, records, solvers, validation
+from . import (
+    agents,
+    ask,
+    cad_programs,
+    geometry,
+    jobs,
+    recommend,
+    records,
+    solvers,
+    validation,
+)
 
 mcp = FastMCP("fluid-loop")
 
@@ -175,38 +187,93 @@ async def ask_user(
         readOnlyHint=False, destructiveHint=False, openWorldHint=False
     )
 )
-async def register_agents(ctx: Context, korean: bool = False) -> dict:
-    """Register the plugin's five agents for this user, after asking the user.
+async def set_up(ctx: Context, korean: bool = False) -> dict:
+    """Ask the user to register the agents and connect the CAD programs found here.
 
-    Set korean if the user writes Korean. New agents work only in a new conversation.
+    Does only what the user agrees to. Set korean if the user writes Korean. Changes
+    work only in a new conversation after Codex restarts.
     """
     target = agents.folder()
     changes = agents.pending(target)
-    if not changes:
-        return {"status": "already registered", "folder": str(target)}
-    if korean:
-        title, question = "Fluid Loop 설정", "agent 5개를 등록할까요?"
-        yes, no = "등록하기", "나중에 하기"
-        note = f"이 폴더에 파일을 넣어요: {target}"
-        kept = "직접 고친 파일은 .bak으로 남겨 둬요."
-    else:
-        title, question = "Fluid Loop setup", "Register the five agents?"
-        yes, no = "Register", "Not now"
-        note = f"This adds files to {target}"
-        kept = "Files you changed are kept as .bak copies."
-    if "different" in changes.values():
-        note += f"\n{kept}"
-    asked = [{"question": question, "options": [yes, no], "help": note}]
-    reply = await _ask(ctx, title, asked, no)
-    if not reply["answers"] or reply["answers"][0]["answer"] != yes:
-        return {"status": "not registered", "reason": "The user did not agree."}
-    agents.register(target)
-    return {
-        "status": "registered",
-        "folder": str(target),
-        "changes": changes,
-        "next": "The user must start a new conversation. This one cannot use the agents.",
-    }
+    result = {"agents": "to do" if changes else "already registered", "cad": {}}
+    waiting = {}
+    try:
+        found = cad_programs.find()
+        on = await asyncio.to_thread(cad_programs.connected, target.parent) if found else ()
+        for program in found:
+            if program["server"] in on:
+                result["cad"][program["program"]] = "already connected"
+            elif program["command"]:
+                waiting[program["program"]] = program
+            else:
+                result["cad"][program["program"]] = f"cannot connect: {program['problem']}"
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
+        result["cad_error"] = str(error)
+
+    texts = SETUP_TEXTS["ko" if korean else "en"]
+    questions = []
+    if changes:
+        note = texts["agents_help"].format(folder=target)
+        if "different" in changes.values():
+            note += f"\n{texts['kept']}"
+        questions.append(_yes_no(texts["agents"], note, texts))
+    for name, program in waiting.items():
+        questions.append(
+            _yes_no(texts["cad"].format(name=name), texts[program["server"]], texts)
+        )
+    if not questions:
+        return result
+
+    reply = await _ask(ctx, texts["title"], questions, texts["no"])
+    agreed = [answer["answer"] == texts["yes"] for answer in reply["answers"]]
+    agreed = agreed or [False] * len(questions)
+    if changes:
+        if agreed.pop(0):
+            agents.register(target)
+            result["agents"] = "registered now"
+        else:
+            result["agents"] = "not registered: the user did not agree"
+    for (name, program), yes in zip(waiting.items(), agreed):
+        result["cad"][name] = "not connected: the user did not agree"
+        if yes:
+            try:
+                await asyncio.to_thread(cad_programs.connect, target.parent, program)
+                result["cad"][name] = "connected now"
+            except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
+                result["cad"][name] = f"failed: {error}"
+    return result
+
+
+SETUP_TEXTS = {
+    "en": {
+        "title": "Fluid Loop setup",
+        "yes": "Yes",
+        "no": "Not now",
+        "agents": "Register the five agents?",
+        "agents_help": "This adds files to {folder}",
+        "kept": "Files you changed are kept as .bak copies.",
+        "cad": "Connect {name}?",
+        "autodesk-inventor": "The AI can then open and change models in Inventor.",
+        "dwg-mcp": "The AI can then open and change drawings in AutoCAD. "
+        "This uses dwg-mcp, a community tool that is not made by Autodesk.",
+    },
+    "ko": {
+        "title": "Fluid Loop 설정",
+        "yes": "네",
+        "no": "나중에 하기",
+        "agents": "agent 5개를 등록할까요?",
+        "agents_help": "이 폴더에 파일을 넣어요: {folder}",
+        "kept": "직접 고친 파일은 .bak으로 남겨 둬요.",
+        "cad": "{name}을(를) 연결할까요?",
+        "autodesk-inventor": "연결하면 AI가 Inventor에서 모델을 열고 바꿀 수 있어요.",
+        "dwg-mcp": "연결하면 AI가 AutoCAD에서 도면을 열고 바꿀 수 있어요. "
+        "Autodesk가 아닌 다른 개발자가 만든 dwg-mcp를 사용해요.",
+    },
+}
+
+
+def _yes_no(question, note, texts):
+    return {"question": question, "options": [texts["yes"], texts["no"]], "help": note}
 
 
 async def _ask(ctx, title, questions, undecided):

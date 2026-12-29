@@ -65,6 +65,8 @@ def _read(typed, options, undecided, korean):
     """Return the answer and how it was given."""
     if not typed or typed == undecided:
         return None, "not decided"
+    if typed in options:  # Before the letters: an option can be one letter, such as "네".
+        return typed, "chosen from the options"
     letter = typed.rstrip(".) ").lower()
     if len(letter) == 1 and letter.isalpha():
         keys = [KOREAN, KOREAN_KEYS] if korean else [ENGLISH]
@@ -72,8 +74,6 @@ def _read(typed, options, undecided, korean):
             if letter in row[: len(options)]:
                 return options[row.index(letter)], "chosen from the options"
         return None, f"unclear: the user typed {typed!r}, which is not one of the letters"
-    if typed in options:
-        return typed, "chosen from the options"
     return typed, "typed by the user"
 
 

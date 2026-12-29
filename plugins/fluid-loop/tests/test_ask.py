@@ -46,6 +46,12 @@ def test_korean_letters_and_the_same_keys_in_english_mode():
     assert answers(["200"], KOREAN) == ["200"]
 
 
+def test_an_option_can_be_a_single_letter():
+    questions = [{"question": "연결할까요?", "options": ["네", "나중에 하기"]}]
+    assert answers(["네"], questions) == ["네"]
+    assert answers(["ㄱ"], questions) == ["네"]
+
+
 def test_a_letter_that_was_not_offered_is_reported():
     result, _ = run(["ㅂ"], KOREAN)
     assert result["answers"][0]["answer"] is None

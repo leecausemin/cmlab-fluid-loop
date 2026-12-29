@@ -40,8 +40,9 @@ work in, trust it when asked, and type:
 $fluid-loop:setup
 ```
 
-Choose **Register** when it asks about the agents, then **open a new
-conversation**. Codex loads new agents only when a conversation starts.
+It asks whether to register the agents and, if it finds Inventor or AutoCAD,
+whether to connect them. Then **restart Codex and open a new conversation**,
+because Codex loads these only at the start.
 
 The first start downloads Python packages and can take a few minutes. Ansys,
 Inventor and AutoCAD need their own installation and license.

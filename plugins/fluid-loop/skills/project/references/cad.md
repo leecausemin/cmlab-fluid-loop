@@ -40,12 +40,12 @@ For CFD, follow [Fluent geometry import and execution](../../prepare-cfd/referen
 ## With this plugin
 
 - Use AutoCAD or Inventor when a connected tool can edit, rebuild and export the model.
-- `autodesk-inventor` is Autodesk's official Inventor MCP server, included here but disabled by default. It needs Inventor 2027.2 or later on the same Windows PC, running and signed in, and accepts one AI client at a time.
+- `autodesk-inventor` is Autodesk's official Inventor MCP server, included here but disabled until the user agrees in the setup skill. It needs Inventor 2027.2 or later on the same Windows PC, running and signed in, and accepts one AI client at a time.
   - It has direct tools to open, inspect, change parameters, update and save. It suits an existing parametric `.ipt`.
   - It has no direct tool to create features such as lofts, or to export STEP. These need `execute_python_script` or `execute_ilogic_code`, which run code on the PC and are not sandboxed. Show the user what the code does and get approval first.
   - Work on a copy in the project's `cad/` folder. Saving overwrites an existing file without asking, so use a new file name for each revision.
 - Autodesk's official AutoCAD MCP server works only with Autodesk Assistant and only reads AutoCAD drawings, so it cannot be connected here.
-- `dwg-mcp` is a community AutoCAD MCP server (https://github.com/bimwright/dwg-mcp), not made or supported by Autodesk. It is listed here but disabled by default, and must be installed separately. It supports AutoCAD 2022 to 2027 on the same Windows PC. Use it for 2D profiles and fabrication drawings, not for the 3D shape in the CFD loop.
+- `dwg-mcp` is a community AutoCAD MCP server (https://github.com/bimwright/dwg-mcp), not made or supported by Autodesk. It must be installed separately, and is disabled until the user agrees in the setup skill. It supports AutoCAD 2022 to 2027 on the same Windows PC. Use it for 2D profiles and fabrication drawings, not for the 3D shape in the CFD loop.
   - Work on a copy in the project's `cad/` folder. Confirm the target drawing before every change, and again after switching drawings.
   - Its free-form code tool is turned off here. Do not turn it on unless the user asks.
 - Without a connected AutoCAD tool, prepare an AutoCAD handoff.
