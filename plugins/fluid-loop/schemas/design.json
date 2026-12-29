@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Design proposal",
+  "type": "object",
+  "required": ["variables", "rationale"],
+  "additionalProperties": false,
+  "properties": {
+    "variables": {
+      "description": "Every design variable in config.yaml, in the units given there.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "number" }
+    },
+    "rationale": {
+      "description": "Why this design was chosen, citing earlier design IDs where relevant.",
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,89 @@
+# --- Never publish ---
+
+# Unpublished research: study settings, know-how, experiments and results
+/projects/
+
+# Papers are copyrighted
+/paper/
+*.pdf
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# --- Data, CAD and simulation files ---
+
+# Measured data
+*.csv
+*.xlsx
+*.xls
+*.mat
+
+# Ansys Fluent
+*.cas
+*.cas.h5
+*.cas.gz
+*.dat
+*.dat.h5
+*.dat.gz
+*.msh
+*.msh.h5
+*.msh.gz
+*.trn
+cleanup-fluent-*
+
+# Ansys Workbench and Mechanical
+*.wbpj
+*.wbpz
+*.mechdat
+*.mechdb
+*.rst
+*_files/
+
+# CAD
+*.step
+*.stp
+*.stl
+*.3mf
+*.iges
+*.igs
+*.x_t
+*.scdoc
+*.scdocx
+*.dwg
+*.dxf
+*.ipt
+*.iam
+*.idw
+*.ipj
+*.sldprt
+*.sldasm
+
+# --- Local and generated files ---
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+uv.lock
+
+# Codex workspace settings, created by the setup skill
+.codex/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.log

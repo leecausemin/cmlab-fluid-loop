@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "fluid-loop": {
+      "command": "uv",
+      "args": ["run", "--project", ".", "python", "-m", "fluid_loop.server"],
+      "cwd": ".",
+      "startup_timeout_sec": 600,
+      "tool_timeout_sec": 60
+    },
+    "autodesk-inventor": {
+      "command": "C:\\Program Files\\Autodesk\\Inventor 2027\\Bin\\AutodeskAssistant\\InvMcpStdio.exe",
+      "args": ["/Inventor"],
+      "startup_timeout_sec": 60,
+      "tool_timeout_sec": 300,
+      "enabled": false
+    },
+    "dwg-mcp": {
+      "command": "cmd.exe",
+      "args": ["/d", "/c", "%LOCALAPPDATA%\\Bimwright\\dwg-mcp\\server\\current\\dwg-mcp.exe", "--disable-send-code"],
+      "startup_timeout_sec": 60,
+      "tool_timeout_sec": 300,
+      "enabled": false
+    },
+    "ansys-fluent": {
+      "command": "uvx",
+      "args": ["ansys-fluent-mcp"],
+      "startup_timeout_sec": 120,
+      "tool_timeout_sec": 300,
+      "enabled": false
+    },
+    "ansys-mechanical": {
+      "command": "uvx",
+      "args": ["ansys-mechanical-mcp"],
+      "startup_timeout_sec": 120,
+      "tool_timeout_sec": 300,
+      "enabled": false
+    }
+  }
+}

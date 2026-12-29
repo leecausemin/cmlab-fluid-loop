@@ -1,0 +1,20 @@
+{
+  "name": "fluid-loop",
+  "version": "0.23.0",
+  "description": "Agent-driven CAD, CFD and design optimization for fluidic devices.",
+  "keywords": ["cad", "cfd", "design-optimization", "ansys-fluent"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Fluid Loop",
+    "shortDescription": "Closed-loop CAD, CFD and design optimization",
+    "longDescription": "A main agent plans the study and hands it to agents for shape ideas, CAD, CFD setup, simulation runs and experiment analysis. Every attempt is recorded and feeds the next design.",
+    "category": "Research",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "Here is my motivation and problem. Help me set up a design study.",
+      "Run the design optimization loop for this project.",
+      "Continue my project from where it stopped."
+    ]
+  }
+}

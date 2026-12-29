@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CAD result",
+  "type": "object",
+  "required": ["files", "volume_mm3", "warnings", "synthetic"],
+  "additionalProperties": false,
+  "properties": {
+    "files": {
+      "description": "Generated file names, relative to the run folder.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "volume_mm3": {
+      "description": "Solid volume, or null when it was not measured.",
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0
+    },
+    "size_mm": {
+      "description": "Overall x, y and z size.",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number", "exclusiveMinimum": 0 }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "synthetic": {
+      "description": "True when no real geometry was built.",
+      "type": "boolean"
+    }
+  }
+}

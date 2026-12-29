@@ -1,0 +1,23 @@
+# Example project configuration for testing the loop with the mock solver.
+# All names and numbers below are placeholders, not real device values.
+
+project: example
+device: placeholder        # placeholder | custom (uses geometry.py in this folder)
+solver: mock               # mock | fluent
+
+variables:                 # Every design must stay inside these bounds.
+  angle: {min: 0, max: 30, unit: deg}
+  length: {min: 5, max: 20, unit: mm}
+
+objective:
+  metric: drag
+  direction: minimize      # minimize | maximize
+  unit: arbitrary
+
+constraints:               # Optional limits on result metrics.
+  - {metric: lift, min: 0.2, unit: arbitrary}
+
+max_designs: 10            # Budget per solver, including failed runs.
+max_parallel: 1            # Increase only if licenses and hardware allow it.
+
+solver_options: {}         # Passed unchanged to the selected solver.

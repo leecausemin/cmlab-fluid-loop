@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CFD result",
+  "type": "object",
+  "required": ["solver", "converged", "metrics", "warnings", "synthetic"],
+  "additionalProperties": false,
+  "properties": {
+    "solver": { "type": "string" },
+    "converged": { "type": "boolean" },
+    "metrics": {
+      "description": "Named outputs, such as drag or lift, in the units given in config.yaml.",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "number" }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "synthetic": {
+      "description": "True when the numbers did not come from a real simulation.",
+      "type": "boolean"
+    }
+  }
+}
