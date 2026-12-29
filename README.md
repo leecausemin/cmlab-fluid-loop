@@ -24,24 +24,21 @@ winget install --id Git.Git -e
 winget install --id astral-sh.uv -e
 ```
 
-**2. Add the plugin.** Open a new PowerShell window and run:
+**2. Set up Fluid Loop.** Close Codex, open a new terminal and run this once per
+computer. It installs the plugin and registers its five agents in
+`~/.codex/agents/`.
 
 ```powershell
-codex.cmd plugin marketplace add leecausemin/cmlab-fluid-loop
-codex.cmd plugin add fluid-loop@cm-lab
+uvx --refresh --from git+https://github.com/leecausemin/cmlab-fluid-loop fluid-loop setup
 ```
 
-On macOS or Linux, type `codex` instead of `codex.cmd`.
+**3. Open Codex** in the folder you want to work in and trust it when asked.
 
-**3. Set it up once.** Restart Codex, open the folder you want to work in, trust
-it when asked, and type:
+To update, run the same command again. To check your setup, type
+`$fluid-loop:setup` in Codex.
 
-```text
-$fluid-loop:setup
-```
-
-The first start downloads Python packages and can take a few minutes. Ansys,
-Inventor and AutoCAD need their own installation and license.
+The plugin's first start downloads Python packages and can take a few minutes.
+Ansys, Inventor and AutoCAD need their own installation and license.
 
 ## Use
 

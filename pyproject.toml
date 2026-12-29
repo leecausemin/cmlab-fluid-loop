@@ -1,0 +1,20 @@
+# The `fluid-loop setup` command. The plugin itself is in plugins/fluid-loop/.
+[project]
+name = "cmlab-fluid-loop"
+version = "0.24.0"
+description = "Setup command for the Fluid Loop Codex plugin"
+requires-python = ">=3.10"
+
+[project.scripts]
+fluid-loop = "fluid_loop_setup:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"installer/fluid_loop_setup.py" = "fluid_loop_setup/__init__.py"
+"plugins/fluid-loop/agent-roles" = "fluid_loop_setup/agent-roles"

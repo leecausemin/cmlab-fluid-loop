@@ -6,12 +6,12 @@ description: Install or check the fluid-loop plugin, its agent roles and the Ans
 # Set up fluid-loop
 
 1. Check that `uv --version` works. If it does not, ask the user to install uv.
-2. Register all five agent roles: `idea.toml` (Idea agent, suggests shapes at the start), `cad.toml` (Agent 1, builds the shape), `cfd-setup.toml` (Agent 2, prepares the CFD), `executor.toml` (Agent 3, runs designs) and `analyst.toml` (Agent 4, interprets experiments):
-   - Source: `agent-roles/` in this plugin (two folders above this skill's folder).
-   - Destination: `.codex/agents/` in the user's workspace.
-   - If a destination file exists and differs, show the difference and ask before replacing it.
-   - Each file names a model and reasoning effort: the strongest for ideas and CAD design, a strong one for CFD setup and experiment analysis, a small one for sending numbers to the CAD and simulation tools. If this account does not offer a named model, tell the user and suggest an available one for that role. Change it only in the copy in `.codex/agents/`.
-   - Tell the user to start a new Codex session if a role does not appear.
+2. Check that all five agent roles are registered: `idea_designer` (suggests shapes at the start), `cad_designer` (Agent 1, builds the shape), `cfd_setup` (Agent 2, prepares the CFD), `design_executor` (Agent 3, runs designs) and `experiment_analyst` (Agent 4, interprets experiments):
+   - Compare each file in this plugin's `agent-roles/` (two folders above this skill's folder) with `fluid-loop-<file name>` in the user's Codex folder, normally `~/.codex/agents/`. Files with the same agent names in the workspace's `.codex/agents/` also count and take priority.
+   - If one is missing or differs, do not copy it yourself: Codex keeps that folder read-only for AI sessions so that a person decides. Ask the user to close Codex, run this one line in a terminal, and start a new session:
+     `uvx --refresh --from git+https://github.com/leecausemin/cmlab-fluid-loop fluid-loop setup`
+   - A difference can be the user's own change, such as another model. Say so: the command replaces the file and keeps the old one as `.bak`.
+   - If this account does not offer a model named in a file, tell the user and suggest an available one for that role.
 3. Find the project folder, normally `projects/<name>/`. It should contain `config.yaml` and `KNOWHOW.md`.
 4. If the project does not exist or its `config.yaml` is empty, use the project skill, which writes the files from a plain-language description.
 5. Call `check_project` with the absolute project path and report every problem.

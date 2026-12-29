@@ -76,7 +76,7 @@ build/
 dist/
 uv.lock
 
-# Codex workspace settings, created by the setup skill
+# Codex workspace settings
 .codex/
 
 # Editors and operating systems

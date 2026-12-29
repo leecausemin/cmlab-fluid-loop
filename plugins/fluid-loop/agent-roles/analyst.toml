@@ -1,4 +1,4 @@
-# Agent 4. The setup skill copies this file to <workspace>/.codex/agents/analyst.toml.
+# Agent 4. `fluid-loop setup` copies this file to ~/.codex/agents/fluid-loop-analyst.toml.
 # Model: Interprets evidence. Runs only after an experiment.
 name = "experiment_analyst"
 description = "Agent 4. Organizes and interprets the experimental results of one test, compares them with CFD and reports feedback for the next design. Does not choose or run designs."

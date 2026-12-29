@@ -1,4 +1,4 @@
-# Agent 1. The setup skill copies this file to <workspace>/.codex/agents/cad.toml.
+# Agent 1. `fluid-loop setup` copies this file to ~/.codex/agents/fluid-loop-cad.toml.
 # Model: Designing the shape needs the strongest model. Rebuilding it with new numbers is Agent 3's job.
 name = "cad_designer"
 description = "Agent 1. Turns an approved PLAN.md into a parametric CAD model and checks the shape. Does not choose goals, variables or ranges."
