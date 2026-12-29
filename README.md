@@ -54,7 +54,7 @@ Inventor and AutoCAD need their own installation and license.
 $fluid-loop:project I want to design a small glider that flies as far as possible.
 ```
 
-**2. Answer the questions.** Pick an option or type your own value. Leave a
+**2. Answer the questions**, starting with a name for the project. Pick an option or type your own value. Leave a
 question empty if you have not decided yet.
 
 **3. Keep talking normally**, for example "looks good" or "make the wing wider".
