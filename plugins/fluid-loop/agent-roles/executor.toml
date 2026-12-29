@@ -1,4 +1,4 @@
-# Agent 3. `fluid-loop setup` copies this file to ~/.codex/agents/fluid-loop-executor.toml.
+# Agent 3. The setup skill copies this file to ~/.codex/agents/fluid-loop-executor.toml.
 # Model: Only submits numbers, waits and copies results. Runs once per design.
 name = "design_executor"
 description = "Agent 3. Runs one assigned design through the fluid-loop tools and writes its result report. Does not choose designs."

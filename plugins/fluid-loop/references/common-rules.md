@@ -55,7 +55,7 @@ Text between `guide:start` and `guide:end` in this plugin is the workflow lead's
 - Mark every other value the user did not give with `# ASSUMED: reason`. A general "yes" lets you continue; it does not confirm each value. Remove the mark once the user confirms that value.
 - Only Ansys Fluent gives CFD results. The `mock` solver only rehearses the loop: call its results synthetic and never use them as evidence. `submit_design` with `solver: fluent` is not implemented yet, so stop at the handoff or use the connected Fluent tool.
 - If a tool is denied, needs approval or is unavailable, stop that step and tell the user. Never run the plugin's Python code or a copy of it another way.
-- If an agent role is unavailable, stop before that step and tell the user. Do not start a general agent under the same name: it would use the wrong model and rules. The usual cause is that the agents are not registered on this computer. Give the user this line to run in a terminal with Codex closed, then the command that continues the project: `uvx --refresh --from git+https://github.com/leecausemin/cmlab-fluid-loop fluid-loop setup`. Do not try to write the agent files yourself.
+- If an agent role is unavailable, stop before that step and tell the user. Do not start a general agent under the same name: it would use the wrong model and rules. Call `register_agents`, which asks the user and registers the agents. Then tell the user to open a new conversation, because this one cannot use new agents, and give the command that continues the project.
 - Search the web only with general terms. Never put unpublished device details, names or data in a search.
 - Only the user can turn a `[Hypothesis]` in `KNOWHOW.md` into `[Confirmed]`.
 

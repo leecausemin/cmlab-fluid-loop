@@ -1,4 +1,4 @@
-# Idea agent. `fluid-loop setup` copies this file to ~/.codex/agents/fluid-loop-idea.toml.
+# Idea agent. The setup skill copies this file to ~/.codex/agents/fluid-loop-idea.toml.
 # Model: New ideas need the strongest model. Runs once, before the shape is chosen.
 name = "idea_designer"
 description = "Idea agent. Suggests very different shape ideas once, at the start of a project, before the shape is chosen. Does not decide, calculate performance, build CAD or run simulations."

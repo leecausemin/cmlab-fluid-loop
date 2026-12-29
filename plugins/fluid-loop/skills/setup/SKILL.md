@@ -6,12 +6,8 @@ description: Install or check the fluid-loop plugin, its agent roles and the Ans
 # Set up fluid-loop
 
 1. Check that `uv --version` works. If it does not, ask the user to install uv.
-2. Check that all five agent roles are registered: `idea_designer` (suggests shapes at the start), `cad_designer` (Agent 1, builds the shape), `cfd_setup` (Agent 2, prepares the CFD), `design_executor` (Agent 3, runs designs) and `experiment_analyst` (Agent 4, interprets experiments):
-   - Compare each file in this plugin's `agent-roles/` (two folders above this skill's folder) with `fluid-loop-<file name>` in the user's Codex folder, normally `~/.codex/agents/`. Files with the same agent names in the workspace's `.codex/agents/` also count and take priority.
-   - If one is missing or differs, do not copy it yourself: Codex keeps that folder read-only for AI sessions so that a person decides. Ask the user to close Codex, run this one line in a terminal, and start a new session:
-     `uvx --refresh --from git+https://github.com/leecausemin/cmlab-fluid-loop fluid-loop setup`
-   - A difference can be the user's own change, such as another model. Say so: the command replaces the file and keeps the old one as `.bak`.
-   - If this account does not offer a model named in a file, tell the user and suggest an available one for that role.
+2. Call `register_agents`. It shows the user a window and, if they agree, registers all five agents for every folder on this computer: `idea_designer`, `cad_designer`, `cfd_setup`, `design_executor` and `experiment_analyst`. Do not copy the files another way. If the user declines, say that the study stops where an agent is needed.
+   - If this account does not offer a model named in a file in `agent-roles/`, tell the user and suggest an available one for that role.
 3. Find the project folder, normally `projects/<name>/`. It should contain `config.yaml` and `KNOWHOW.md`.
 4. If the project does not exist or its `config.yaml` is empty, use the project skill, which writes the files from a plain-language description.
 5. Call `check_project` with the absolute project path and report every problem.
@@ -36,6 +32,6 @@ description: Install or check the fluid-loop plugin, its agent roles and the Ans
 
 The Inventor, AutoCAD, Ansys Fluent and Ansys Mechanical MCP servers are disabled by default. Enable one only when its program is installed on this computer and the user asks for it.
 
-Finish with a short list: ready, missing, and who needs to supply it.
+Finish in the user's language with a short list: ready, missing, and who needs to supply it. If `register_agents` returned "registered", end with one bold line of its own: open a **new conversation** in this folder before starting a study, because this one cannot use the new agents. Give the exact text to type there, such as `$fluid-loop:project` with their idea.
 
 Do not search the web, search for installed programs or start a project during setup. An empty `config.yaml` is normal for a new project: name the project skill as the next step, and do not invent an example goal.

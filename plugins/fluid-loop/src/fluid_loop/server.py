@@ -10,7 +10,7 @@ from mcp import types
 from mcp.server.fastmcp import Context, FastMCP
 from mcp.shared.message import ServerMessageMetadata
 
-from . import ask, geometry, jobs, recommend, records, solvers, validation
+from . import agents, ask, geometry, jobs, recommend, records, solvers, validation
 
 mcp = FastMCP("fluid-loop")
 
@@ -167,7 +167,50 @@ async def ask_user(
     The window adds buttons or letters for the options and a field for an own value.
     An empty field means not decided. Write all texts in the user's language.
     """
+    return await _ask(ctx, title, questions, undecided_label)
 
+
+@mcp.tool(
+    annotations=types.ToolAnnotations(
+        readOnlyHint=False, destructiveHint=False, openWorldHint=False
+    )
+)
+async def register_agents(ctx: Context, korean: bool = False) -> dict:
+    """Register the plugin's five agents for this user, after asking the user.
+
+    Set korean if the user writes Korean. New agents work only in a new conversation.
+    """
+    target = agents.folder()
+    changes = agents.pending(target)
+    if not changes:
+        return {"status": "already registered", "folder": str(target)}
+    if korean:
+        title, question = "Fluid Loop 설정", "agent 5개를 등록할까요?"
+        yes, no = "등록하기", "나중에 하기"
+        note = f"이 폴더에 파일을 넣어요: {target}"
+        kept = "직접 고친 파일은 .bak으로 남겨 둬요."
+    else:
+        title, question = "Fluid Loop setup", "Register the five agents?"
+        yes, no = "Register", "Not now"
+        note = f"This adds files to {target}"
+        kept = "Files you changed are kept as .bak copies."
+    if "different" in changes.values():
+        note += f"\n{kept}"
+    asked = [{"question": question, "options": [yes, no], "help": note}]
+    reply = await _ask(ctx, title, asked, no)
+    if not reply["answers"] or reply["answers"][0]["answer"] != yes:
+        return {"status": "not registered", "reason": "The user did not agree."}
+    agents.register(target)
+    return {
+        "status": "registered",
+        "folder": str(target),
+        "changes": changes,
+        "next": "The user must start a new conversation. This one cannot use the agents.",
+    }
+
+
+async def _ask(ctx, title, questions, undecided):
+    """Show a question window in the way the user's app supports."""
     capabilities = ctx.session.client_params.capabilities.model_dump()
     buttons = "openai/form" in (capabilities.get("extensions") or {})
 
@@ -182,7 +225,7 @@ async def ask_user(
             metadata=ServerMessageMetadata(related_request_id=ctx.request_id),
         )
 
-    return await ask.ask(elicit, title, questions, undecided_label, buttons)
+    return await ask.ask(elicit, title, questions, undecided, buttons)
 
 
 if __name__ == "__main__":
