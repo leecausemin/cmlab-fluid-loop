@@ -14,8 +14,8 @@ description: Install or check the fluid-loop plugin, its agent roles and the Ans
 5. Call `check_project` with the absolute project path and report every problem.
 6. If the solver is `fluent`, also confirm:
    - Fluent and a valid license are available on this computer.
-   - The baseline case in `fluent-template/` has been reviewed by the CFD owner.
-   - `solvers/fluent.py` has been implemented for that baseline.
+   - `check_project` reports no missing `solver_options` and has found Fluent.
+   - The CFD owner has approved `CFD_SETUP.md`.
 
 7. Report the CAD programs from the result of `set_up`. None is needed to start: without one, CAD is limited to CadQuery drafts. Do not offer to connect a program that was not found.
    - **Inventor** needs version 2027.2 or later, running and signed in. If Inventor is installed outside `C:\Program Files\Autodesk`, the user can connect it in PowerShell with the right path:

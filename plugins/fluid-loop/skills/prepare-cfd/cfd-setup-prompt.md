@@ -23,6 +23,7 @@ Replace every `{field}` before sending. Write "none" if a field does not apply.
    - solver settings and convergence criteria
    - outputs: how each metric in `config.yaml` is calculated, with reference area and length
    - handoff: geometry path, format, units, coordinate frame, revision and case key
+   - `solver_options`: the filled-in block from `examples/fluent.example.yaml` in this plugin, for a run with `solver: fluent`. Convert fractions to shares, for example c/20 to 0.05. Keep `TBD` for every value that nobody has given, and put the source of the others in a comment
    - open points and who needs to decide them
 3. Start from the values in the project's `CFD_GUIDE.md` and mark them `DEFAULT: CFD_GUIDE.md`. If there is none, every such value is a proposal and an open point for the CFD owner. Mark every other value as decided, with its source, or `PROPOSED: reason`. If a default does not suit this case, for example the turbulence model at this Reynolds number, keep it visible and propose the change with its reason. A new setup is always `DRAFT`.
 

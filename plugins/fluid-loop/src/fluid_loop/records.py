@@ -17,6 +17,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .solvers import fluent_options
+
 ACTIVE_STATES = ("queued", "running")
 HEARTBEAT_LIMIT_SEC = 60  # A live worker updates its heartbeat every few seconds.
 
@@ -96,6 +98,15 @@ def geometry_changed(project_dir, design_id):
         return ast.dump(ast.parse(old)) != ast.dump(ast.parse(new))
     except (SyntaxError, ValueError):
         return True
+
+
+def solver_changed(project_dir, design_id, config):
+    """Check whether Fluent settings that affect results differ from an earlier run."""
+    if config["solver"] != "fluent":
+        return False
+    used = read_json(run_folder(project_dir, design_id) / "config.json")
+    old, new = used["solver_options"], config["solver_options"]
+    return fluent_options.physics(old) != fluent_options.physics(new)
 
 
 def set_status(folder, state, error=None):

@@ -13,5 +13,10 @@ def run(cad, variables, config, project_dir, run_dir):
     return module.run(cad, variables, config, project_dir, run_dir)
 
 
-def is_ready(solver):
-    return import_module(f"{__name__}.{solver}").READY
+def problems(config):
+    """List what stops the solver from running."""
+    module = import_module(f"{__name__}.{config['solver']}")
+    if not module.READY:
+        return [f"solvers/{config['solver']}.py is not implemented yet."]
+    check = getattr(module, "problems", None)
+    return check(config) if check else []

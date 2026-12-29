@@ -42,8 +42,8 @@ def _missing(config, project_dir):
         missing.append("The project has no geometry.py yet.")
     if config["solver"] == "none":
         missing.append("This project has no CFD (solver: none). It uses test results only.")
-    elif not solvers.is_ready(config["solver"]):
-        missing.append(f"solvers/{config['solver']}.py is not implemented yet.")
+    else:
+        missing += solvers.problems(config)
     return missing
 
 
@@ -103,6 +103,14 @@ def submit_design(project_dir: str, variables: dict[str, float], rationale: str)
             raise ValueError(
                 f"geometry.py has changed since design {run['design_id']}, so results "
                 "would not be comparable. Use a new project folder for the new shape."
+            )
+        if run.get("converged") and records.solver_changed(
+            project_dir, run["design_id"], config
+        ):
+            raise ValueError(
+                f"The CFD settings have changed since design {run['design_id']}, so "
+                "results would not be comparable. Use a new project folder and run the "
+                "earlier designs again."
             )
         if run.get("variables") == variables:
             raise ValueError(f"Design {run['design_id']} already has these variables.")

@@ -12,7 +12,7 @@ shape -> CFD -> optimization -> fabrication and test
 You set the goal, size, variables and ranges, and approve each design. Bayesian
 optimization recommends the next one, and test results feed back into it.
 
-> Early prototype. The Ansys Fluent connection is not implemented yet.
+> Early prototype. The Ansys Fluent run is written but has not been tested with a real Fluent yet.
 
 ## Install
 

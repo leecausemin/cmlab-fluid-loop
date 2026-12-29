@@ -24,7 +24,7 @@ Replace every `{field}` before sending. Write "none" if a field does not apply.
    - design ID, variables with units and the rationale
    - state, convergence, metrics with units, limits met or broken
    - change from the reference design, if one was given
-   - for a real run, each convergence target with its value, and which outputs named in the guides are missing
+   - for a real run, from `cfd-summary.json` in the run folder: each convergence target with its value, mesh size and quality, mass imbalance, `y+` if turbulent, times, the reference values used, and which outputs named in the guides are missing
    - warnings, errors and run folder
    - anything that looks implausible, labelled as an observation
    If the result is synthetic, start the report with "SYNTHETIC - NOT CFD".

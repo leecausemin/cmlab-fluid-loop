@@ -48,8 +48,9 @@ If `recommend_designs` fails or is unavailable, tell the user and show your reas
 
 1. Write the rationale: the source of the values (calculation and its method, AI reasoning, or the user), whether the user changed them, and the design and experiment IDs behind it. Where CFD and a confirmed experiment disagree, trust the experiment and say so.
 2. Fill in every field of [executor-prompt.md](executor-prompt.md) and give it to a `design_executor` agent, started without the conversation history, with the project's `CFD_GUIDE.md`, [cfd-owner-run.md](references/cfd-owner-run.md) and [fluent-run.md](references/fluent-run.md) as its guides, or "none" with the `mock` solver. Give it only what this design needs.
-3. Check the outcome yourself with `get_result` and `reports/<design_id>.md`. If a run failed, diverged or did not converge, use the diagnose-cfd skill; Agent 2 makes any correction, not Agent 3.
-4. Update `study.json` and `PROGRESS.md`, then propose the next step: another recommendation, a different shape (project skill), a different CFD setup (prepare-cfd skill), or stop. Also stop when two runs in a row fail for the same reason. If the goal stops improving, you decide what to change and propose it to the user; the idea agent is only for the start of a project.
+3. With `solver: fluent`, a run can take hours. While it runs, tell the user the design ID and that they can come back later with the continue-project skill. Do not submit it again.
+4. Check the outcome yourself with `get_result` and `reports/<design_id>.md`. If a run failed, diverged or did not converge, use the diagnose-cfd skill; Agent 2 makes any correction, not Agent 3.
+5. Update `study.json` and `PROGRESS.md`, then propose the next step: another recommendation, a different shape (project skill), a different CFD setup (prepare-cfd skill), or stop. Also stop when two runs in a row fail for the same reason. If the goal stops improving, you decide what to change and propose it to the user; the idea agent is only for the start of a project.
 
 **From test results only** (`solver: none`, or no converged CFD results yet)
 

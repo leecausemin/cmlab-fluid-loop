@@ -1,0 +1,47 @@
+# Fluent settings for config.yaml. Use with: solver: fluent
+# Every value comes from the project's CFD_GUIDE.md or the CFD owner. Replace each
+# TBD and keep the source in a comment. A run does not start while one is missing.
+#
+# Axes: x chord and flow direction (leading edge at low x), y span, z normal to the wing.
+# "chords" and "spans" are shares of the shape's x and y size, so c/20 is 0.05.
+
+solver_options:
+  speed_m_s: TBD
+  density_kg_m3: TBD
+  viscosity_pa_s: TBD
+  angle_of_attack_deg: TBD    # Number or variable name, nose up is positive. 0 if the shape includes it.
+  model: TBD                  # laminar | sst-k-omega
+  # turbulence_intensity: TBD   # Only for sst-k-omega, 0.01 means 1%
+  # viscosity_ratio: TBD        # Only for sst-k-omega
+  side_boundaries: TBD        # symmetry | wall, for the four sides of the air volume
+
+  outputs:                    # Names used in config.yaml: CL, CD, Cm, L/D, Fx, Fy or Fz
+    glide_ratio: L/D
+
+  domain:                     # Air around the shape
+    upstream_chords: TBD
+    downstream_chords: TBD
+    side_spans: TBD
+    vertical_chords: TBD
+
+  mesh:                       # Poly-hexcore
+    surface_min_chords: TBD
+    surface_max_chords: TBD
+    broad_face_chords: TBD    # Upper and lower faces
+    edge_face_chords: TBD     # Thin faces, including leading and trailing edges
+    volume_max_chords: TBD
+    layers: TBD               # Inflation, on the broad faces
+    first_layer_chords: TBD
+    layer_growth: TBD
+
+  convergence:                # Steady runs
+    residual: TBD             # For every equation
+    force_change: TBD         # (max - min) / mean of CL, CD and L/D, 0.01 means 1%
+    small_force_change: TBD   # Absolute change allowed when the mean is close to 0
+    force_window: TBD         # Iterations over which the change is measured
+    check_every: TBD
+    trend_window: TBD         # Stop when nothing improves for this many iterations
+    max_iterations: TBD
+
+  cores: 1
+  # version: 252              # Release number. The newest one installed if left out.
